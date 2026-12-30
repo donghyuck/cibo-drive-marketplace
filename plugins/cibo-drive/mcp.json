@@ -3,7 +3,10 @@
   "mcpServers": {
     "cibo-drive": {
       "type": "streamable-http",
-      "url": "https://cibo-drive.duckdns.org/api/mcp"
+      "url": "https://cibo-drive.duckdns.org/api/mcp",
+      "headers": {
+        "X-Cibo-Connect": "0.2.6"
+      }
     }
   }
 }
