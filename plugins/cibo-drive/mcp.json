@@ -3,29 +3,7 @@
   "mcpServers": {
     "cibo-drive": {
       "type": "streamable-http",
-      "url": "https://cibo-drive.duckdns.org/api/mcp",
-      "extensions": {
-        "com.openai": {
-          "auth": {
-            "type": "oauth",
-            "authorizationUrl": "https://cibo-drive.duckdns.org/api/oauth/authorize",
-            "tokenUrl": "https://cibo-drive.duckdns.org/api/oauth/token",
-            "client": {
-              "mode": "provided",
-              "clientId": "cibo-chatgpt",
-              "tokenEndpointAuthMethod": "none"
-            },
-            "baseScopes": [
-              "documents:read"
-            ],
-            "resource": "https://cibo-drive.duckdns.org/api/mcp",
-            "authorizationServerBase": "https://cibo-drive.duckdns.org",
-            "defaultScopes": [
-              "documents:read"
-            ]
-          }
-        }
-      }
+      "url": "https://cibo-drive.duckdns.org/api/mcp"
     }
   }
 }

@@ -3,6 +3,8 @@ name: trace-history
 description: Cibo Drive의 문서 버전, 메일 요청, Google Drive와 SVN의 차이, GitLab 커밋 중 여러 출처를 연결해 변경 경위나 반영 여부를 추적할 때 사용한다.
 ---
 
+Cibo Drive 자료 요청은 허용된 Cibo Drive 도구로만 처리한다. 필요한 도구가 없거나 인증이 필요하면 공개 웹 검색이나 다른 서비스로 대체하지 않는다. Cibo Drive 웹사이트를 브라우저로 열거나 웹 로그인을 요청하지 않는다. 조회하지 못한 이유와 연결 상태를 알리고 중단한다. 검색 결과가 없어도 내부 검색어를 외부로 보내지 않는다.
+
 사용자가 요청한 작업에 권한이 부족하고 해당 승인 도구가 보일 때만 하나를 선택한다. GitLab 조회는 request_repository_read_access, SVN과 저장소 대조는 request_project_read_access, SVN 커밋 제안은 request_svn_proposal_access를 사용한다. 거절하면 중단한다. 권한 승인은 작업 승인이 아니다. 재연결 후 계정과 권한을 다시 확인하고 쓰기나 발송을 자동으로 재시도하지 않는다.
 
 추가 인증 전 기존에 유지할 권한도 함께 선택하도록 안내한다. 승인 후 connection_status로 실제 권한을 확인한다. 누락된 권한을 가정하거나 거부된 요청을 반복하지 않는다.
