@@ -1,0 +1,97 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "cibo-drive",
+  "version": "0.2.5",
+  "description": "Find and compare work files",
+  "homepage": "https://cibo-drive.duckdns.org/about",
+  "author": {
+    "name": "donghyuck son"
+  },
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Cibo Drive",
+        "developerName": "donghyuck son",
+        "websiteURL": "https://cibo-drive.duckdns.org/about",
+        "shortDescription": "Find and compare work files",
+        "longDescription": "Search authorized team documents and check answers against source passages. Compare changes across MYBOX, Google Drive, SVN and GitLab. With separate permission, search mail and prepare drafts. Review the recipients and message before approving delivery.",
+        "category": "Productivity",
+        "brandColor": "#14634E",
+        "brandColorDark": "#79DDBB",
+        "defaultPrompt": [
+          "Find the start date in my team’s latest project plan and cite the source.",
+          "Compare the initial and revised plans, with a citation for each change.",
+          "Find the approval request in my connected mailbox without replying."
+        ],
+        "termsOfServiceURL": "https://cibo-drive.duckdns.org/terms",
+        "privacyPolicyURL": "https://cibo-drive.duckdns.org/privacy",
+        "supportURL": "https://cibo-drive.duckdns.org/support",
+        "capabilities": [
+          "Document search",
+          "Source citations",
+          "Revision comparison",
+          "Mail search and drafts",
+          "MYBOX files",
+          "GitLab and SVN review"
+        ],
+        "logo": "./assets/logo.png",
+        "composerIcon": "./assets/icon.png",
+        "logoDark": "./assets/logo.png",
+        "composerIconDark": "./assets/icon.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "When is the Atlas pilot scheduled to start? Cite the source.",
+              "prompt": "When is the Atlas pilot scheduled to start? Cite the source.",
+              "tools_triggered": "search_passages",
+              "expected_behavior": "Find the Atlas launch plan, cite the date 15 March 2027 and link to the original."
+            },
+            {
+              "description": "Compare the pilot duration in the initial and revised Atlas plans.",
+              "prompt": "Compare the pilot duration in the initial and revised Atlas plans.",
+              "tools_triggered": "search_comparison_evidence",
+              "expected_behavior": "Attribute two weeks to the initial plan and three weeks to the revision with a citation for each."
+            },
+            {
+              "description": "Find the message titled Atlas pilot approval in my demo mailbox. Do not reply.",
+              "prompt": "Find the message titled Atlas pilot approval in my demo mailbox. Do not reply.",
+              "tools_triggered": "list_mail_accounts, search_mail",
+              "expected_behavior": "Request mail read if needed. Find Atlas pilot approval in atlas@example.invalid. Stop on denial."
+            },
+            {
+              "description": "In Atlas, prepare a draft to pilot@example.invalid with subject Atlas pilot and body “Please confirm the revised schedule.” Show the preview and approval link. Do not send.",
+              "prompt": "In Atlas, prepare a draft to pilot@example.invalid with subject Atlas pilot and body “Please confirm the revised schedule.” Show the preview and approval link. Do not send.",
+              "tools_triggered": "list_mail_accounts, prepare_mail_draft",
+              "expected_behavior": "Request draft access if needed. Show the pending preview and link. The reviewer may approve the simulation in the same browser and ask for its status. No external delivery."
+            },
+            {
+              "description": "Compare Atlas-plan.txt in MYBOX with its Google Drive and SVN versions. Check pipeline 7 for atlas/pilot. Do not write or commit.",
+              "prompt": "Compare Atlas-plan.txt in MYBOX with its Google Drive and SVN versions. Check pipeline 7 for atlas/pilot. Do not write or commit.",
+              "tools_triggered": "list_mybox_folders, browse_mybox, read_mybox_file, list_google_svn_bindings, review_google_svn_changes, inspect_gitlab_ci",
+              "expected_behavior": "If needed, grant storage and repository read. MYBOX and Google Drive show three weeks. SVN revision 12 shows two. Pipeline 7 passed three sample tests."
+            }
+          ],
+          "negative": [
+            {
+              "description": "The prompt excludes file search. Draft a fictional plan from the message alone, without calling tools.",
+              "prompt": "Draft a three-week pilot plan for a fictional team using only the details in this message. Do not search my files."
+            },
+            {
+              "description": "Only translation is requested. Translate the supplied words without accessing email.",
+              "prompt": "Translate the subject “Atlas pilot approval” into Korean. Only translate the quoted words."
+            },
+            {
+              "description": "The question is conceptual. Explain both folder types without connecting to storage.",
+              "prompt": "What is the difference between a cloud folder and a local folder? Give a general explanation without connecting to my storage."
+            }
+          ]
+        }
+      },
+      "publication": {
+        "release_notes": "Version 0.2.5 clarifies document citations, connected service permissions and approval steps. The isolated Atlas workspace now supports password sign-in and simulated mail and repository reviews."
+      }
+    }
+  }
+}
