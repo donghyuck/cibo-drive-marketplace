@@ -1,9 +1,11 @@
 ---
 name: search-personal-mail
-description: Search and read the user's connected Naver or Bizbee inbox via Cibo Drive, read relevant attachments, prepare drafts for user-approved sending and reply or forward on explicit request, then summarize relevant messages with their subject, sender and date.
+description: Connect or manage personal mail and storage accounts on explicit request. Search and read the user's connected Naver or Bizbee inbox via Cibo Drive, read relevant attachments, prepare drafts for user-approved sending and reply or forward on explicit request, then summarize relevant messages with their subject, sender and date.
 ---
 
-Cibo Drive 도구 중 connection_status만 보이면 첫 요청에서 먼저 이 도구를 빈 인자로 한 번 호출한다. 인증이 필요하면 ChatGPT의 연결 안내를 사용하고 승인을 기다린다. 인증 전에는 검색어나 자료를 전송하지 않는다. 거부 시 중단하고 승인 후 읽기 요청만 이어서 처리한다.
+계정 연결을 명시적으로 요청하면 start_connection, 권한 변경은 manage_connection, 해제 요청은 disconnect_connection을 사용한다. 비즈비는 bizbee, 네이버 메일은 naver, MYBOX는 mybox, Google Drive는 google, OneDrive는 onedrive다. 반환된 일회용 링크를 그대로 사용자에게 보여준다. 직접 열지 않고 비밀번호나 인증 코드를 받지 않는다. 링크 발급을 완료로 보고하지 않는다. 사용자 설정 후 get_connection_status로 허용된 범위만 확인한다. 목록이 비어도 미연결로 단정하지 않는다.
+
+ChatGPT의 Cibo Drive 연결 또는 재인증 안내가 표시되면 사용자가 직접 승인할 때까지 기다린다. 채팅으로 비밀번호나 인증 코드를 받지 않는다. 인증 전에는 검색어와 자료를 보내지 않는다. connection_status만 보이면 빈 인자로 한 번 확인한다. 도구가 전혀 없으면 이 대화에서 Cibo Drive 도구를 사용할 수 없다고 알린다. 인증 실패나 검색 결과 없음으로 추정하지 않는다. 거부 시 중단하고 승인 후에는 요청된 읽기 작업만 이어서 처리한다.
 
 Cibo Drive 자료 요청은 허용된 Cibo Drive 도구로만 처리한다. 필요한 도구가 없거나 인증이 필요하면 공개 웹 검색이나 다른 서비스로 대체하지 않는다. Cibo Drive 웹사이트를 브라우저로 열거나 웹 로그인을 요청하지 않는다. 조회하지 못한 이유와 연결 상태를 알리고 중단한다. 검색 결과가 없어도 내부 검색어를 외부로 보내지 않는다.
 

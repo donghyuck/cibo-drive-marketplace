@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "cibo-drive",
-  "version": "0.2.7",
+  "version": "0.3.4",
   "description": "Find and compare work files",
   "homepage": "https://cibo-drive.duckdns.org/about",
   "author": {
@@ -90,7 +90,7 @@
         }
       },
       "publication": {
-        "release_notes": "Version 0.2.7 requests OAuth on first use through the connection status tool. Team document reading remains the default permission."
+        "release_notes": "Version 0.2.8 declares OAuth for the remote MCP server. Team document reading is the default. Additional permissions require consent."
       }
     }
   }
