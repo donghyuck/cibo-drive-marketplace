@@ -2,7 +2,7 @@
 3738b206497afd49915052c3a9a425bb867d6ace9500427c69fda545dc66f672  plugins/cibo-drive/assets/icon.png
 e33a0a4e20c2ad57fb428e4db4ec606a1d20689935da9c7cd976a2dfdf724b09  plugins/cibo-drive/assets/logo.png
 8a194666d4dfe3ff3106a5f0785704be5f9009144436ee31741776fb81eeea3c  plugins/cibo-drive/mcp.json
-11d9c0d8b76dcf229d738c559bdbf08b2f515d37b57e34a3b145a785af2eda4c  plugins/cibo-drive/plugin.json
+ce1d4ca66be8b8471d5a4a562a2882fd32374bce928fbc7152bf435198bd5d7d  plugins/cibo-drive/plugin.json
 483804966e5a500a426d91d6ff384a1bd61ceb64b9d7a751ffc9f733b8a243fb  plugins/cibo-drive/skills/cibo-file-work/SKILL.md
 0c934ac64b57028f7e8efc248e63501d810f19ad4d77ba5065dd509de9a9300c  plugins/cibo-drive/skills/cibo-file-work/agents/openai.yaml
 7b3c080a5143bc85a5c6711147d03782c0868cb54db6e89b098e0982152344f8  plugins/cibo-drive/skills/compare-evidence/SKILL.md
@@ -26,4 +26,4 @@ ece9674469e4233363279c03ec57321f1c494ed52f06ff84ecfdac0132f9f27e  plugins/cibo-d
 02285e1072f94e7a4fd2e037e95482743bd930c1d233450dcfd2c9cbf6e37ea4  plugins/cibo-drive/skills/trace-history/SKILL.md
 3872ff0b41fd23628250dddfbc419372fbe3646442b48cdca03098bd9b7feca6  plugins/cibo-drive/skills/trace-history/agents/openai.yaml
 07d8a80de95b9a62ca06b29b6c98bf426d1457611936b048f4efb1dd8261cb25  downloads/cibo-drive-0.2.7.zip
-35c6268ea0a0f36fe809d1cd23d9cdfa978072a76350217090fd7d77fa5de163  downloads/cibo-drive-0.3.4.zip
+f35c9740b7429da5762aee93955aa2f6d7357fec737a32e060ebb78bcb3b6078  downloads/cibo-drive-0.3.4.zip
